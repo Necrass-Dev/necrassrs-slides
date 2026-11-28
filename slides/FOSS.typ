@@ -28,6 +28,28 @@
 
 #title-slide()
 
+== SDL이 계약의 원본
+
+- GraphQL은 프엔과 백엔이 서로 하려는 일을 공통적으로 알고 있을 때 제일 효율적이며, 이를 표현하기 위한 언어로 `.graphql` SDL 이 존재한다.
+- `cargo build` 중 `build.rs`: SDL 검증과 Rust 계약 생성
+
+#v(1fr)
+
+#let step(body) = box(
+  stroke: 1pt + necrass-purple,
+  inset: (x: .8em, y: .5em),
+  body,
+)
+#align(center)[
+  #step[`schema.graphql`]
+  #h(.5em) → #h(.5em)
+  #step[`build.rs`]
+  #h(.5em) → #h(.5em)
+  #step[Rust 계약 + 리졸버 구현]
+]
+
+#v(1fr)
+
 == 구성
 
 #slide(composer: (1fr, 1fr))[
@@ -42,37 +64,14 @@
     #image("assets/reed.svg", width: 5cm)
     #text(size: 30pt, fill: reed-orange.darken(25%))[*Reed*]
     #v(.3em)
-    GraphQL 파싱과 검증
+    GraphQL 값 계산\ 파싱과 검증
   ]
 ]
 
-== SDL이 계약의 원본
-
-- GraphQL API의 계약을 Rust 코드가 아닌 SDL(`.graphql`)로 먼저 정의하고, Rust는 그 계약을 구현
-- `cargo build` 한 번으로 SDL 검증과 Rust 계약 생성: 코드 생성에 별도 명령이나 CLI가 필요 없음
-
-#v(1fr)
-
-#let step(body) = box(
-  stroke: 1pt + necrass-purple,
-  inset: (x: .8em, y: .5em),
-  body,
-)
-#align(center)[
-  #step[`schema.graphql`]
-  #h(.5em) → #h(.5em)
-  #step[`cargo build`]
-  #h(.5em) → #h(.5em)
-  #step[Rust 계약 + 리졸버 구현]
-]
-
-#v(1fr)
-
 == 서버에 붙이기
 
-- GraphQL over HTTP 요청 처리와 GraphiQL 제공
-- OpenTelemetry로 GraphQL 실행 추적
 - Axum·Actix Web 어댑터를 지원하며, 실행 코어와 분리되어 있어 다른 백엔드 웹 프레임워크도 어댑터를 추가해 확장 가능
+- OpenTelemetry로 GraphQL 실행 추적
 
 == 데모
 
@@ -99,7 +98,7 @@ cd my-api && cargo run
       image("assets/reed.svg", width: 4.5cm),
     )
     #v(.6em)
-    많은 관심과 기여, 사용 부탁드립니다!
+    많은 관심 부탁드립니다!
     #v(.4em)
     #text(size: 28pt)[#link("https://necrass.rs")[necrass.rs]]
   ]
