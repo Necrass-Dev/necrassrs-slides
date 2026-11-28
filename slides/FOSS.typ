@@ -85,8 +85,8 @@
 
 ```sh
 cargo install necrassrs-cli --locked
-necrass init examples
-cd examples && cargo run
+necrass init my-api
+cd my-api && cargo run
 ```
 
 
